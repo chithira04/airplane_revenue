@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Revenue Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Revenue Breakdown</h1>
+        <div class="result-card">
+            <p>Aircraft: <strong>{{ aircraft }}</strong></p>
+            <p>Total Passengers: <strong>{{ passengers }}</strong></p>
+            <hr>
+            <p>Base Revenue: ₹{{ "{:,.2f}".format(base) }}</p>
+            <p class="plus">Surcharge (+10%): ₹{{ "{:,.2f}".format(surcharge) }}</p>
+            <p class="minus">Discount (-5%): ₹{{ "{:,.2f}".format(discount) }}</p>
+            <p class="plus">A380 Bonus: ₹{{ "{:,.2f}".format(bonus) }}</p>
+            <hr>
+            <h2 class="total">Total Revenue: ₹{{ "{:,.2f}".format(total) }}</h2>
+        </div>
+        <a href="/" class="back-btn">Back to Form</a>
+    </div>
+</body>
+</html>

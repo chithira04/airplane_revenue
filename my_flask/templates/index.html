@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airplane Revenue System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Airplane Revenue System</h1>
+        <form method="POST" action="{{url_for('resultfun')}}">
+            <table>
+                <tr>
+                    <td>
+                        <label>Economy Class Count:</label>
+                        <input type="number" name="economy" required min="0">
+                    </td>
+                   <td>
+                        <label>Economy Class Rate:</label>
+                        <input type="number" name="eco_rate" required min="0">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                       <label>Business Class Count:</label>
+                       <input type="number" name="business" required min="0">
+                    </td>
+                   <td>
+                        <label>Business Class Rate:</label>
+                        <input type="number" name="buss_rate" required min="0">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label>First Class Count:</label>
+                        <input type="number" name="first" required min="0">
+                    </td>
+                   <td>
+                        <label>First Class Rate:</label>
+                        <input type="number" name="first_rate" required min="0">
+                    </td>
+                </tr>
+            </table>
+
+            <label>Distance Flown (km):</label>
+            <input type="number" name="distance" step="0.1" required min="0">
+
+            <label>Aircraft Type:</label>
+            <select name="aircraft_type" required>
+                <option value=""></option>
+                <option value="A320">Airbus A320</option>
+                <option value="B737">Boeing 737</option>
+                <option value="A380">Airbus A380</option>
+            </select>
+
+            <button type="submit">Process Revenue</button>
+        </form>
+    </div>
+</body>
+</html>
